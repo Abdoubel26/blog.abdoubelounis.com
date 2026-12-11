@@ -1,5 +1,8 @@
 import { getPosts } from "@/lib/getPosts";
 import ReactMarkdown from 'react-markdown';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import 'katex/dist/katex.min.css';
 import Link from "next/link";
 import { ArrowLeft, Home } from "lucide-react";
 import { Metadata } from "next";
@@ -21,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: "404 - Post Not Found | Abdou's Blog",
     };
-  }
+}
 
   const cleanDescription = post.content
     .replace(/[#*`_>]/g, "") 
@@ -115,7 +118,8 @@ async function ArticlePage({ params }: PageProps) {
   
         <div className="markdown-body bg-transparent! text-slate-200! border-none">
           <ReactMarkdown
-            remarkPlugins={[remarkBreaks]}
+            remarkPlugins={[remarkMath, remarkBreaks]}
+            rehypePlugins={[rehypeKatex]}
             components={{
               // Title
               h1: ({ children }) => (
@@ -128,7 +132,7 @@ async function ArticlePage({ params }: PageProps) {
                 <h2 className="text-xl sm:text-2xl tracking-wide font-semibold text-slate-100 mt-10 mb-4 font-serif">
                   {children}
                 </h2>
-              ),
+              ), 
               // Paragraph
               p: ({ children }) => (
                 <p className="text-lg leading-relaxed text-slate-300 mb-6 font-serif tracking-wide">
