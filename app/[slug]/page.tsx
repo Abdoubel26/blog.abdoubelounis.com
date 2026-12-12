@@ -118,7 +118,7 @@ async function ArticlePage({ params }: PageProps) {
   
         <div className="markdown-body bg-transparent! text-slate-200! border-none">
           <ReactMarkdown
-            remarkPlugins={[remarkMath, remarkBreaks]}
+            remarkPlugins={[[remarkMath, { singleDollarTextMath: false }],  remarkBreaks]}
             rehypePlugins={[rehypeKatex]}
             components={{
               // Title
